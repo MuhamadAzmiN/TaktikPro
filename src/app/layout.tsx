@@ -23,6 +23,11 @@ export const metadata: Metadata = {
     default: "TaktikPro: Sports Team Management Platform",
     template: "%s | TaktikPro",
   },
+  // Name and status bar used when the site is added to an iPhone or iPad home screen.
+  appleWebApp: {
+    title: "TaktikPro",
+    statusBarStyle: "default",
+  },
   description:
     "Manage your team, organize training, prepare matches, and build sharper tactics across Football 11v11, Mini Soccer 7v7 & 8v8, Futsal 5v5, and Basketball 5v5.",
 };
