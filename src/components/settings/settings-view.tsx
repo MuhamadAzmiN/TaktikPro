@@ -137,7 +137,6 @@ export function SettingsView({
                   <option>Mini Soccer 7v7</option>
                   <option>Mini Soccer 8v8</option>
                   <option>Futsal 5v5</option>
-                  <option>Basketball 5v5</option>
                 </select>
               </div>
               <div className="space-y-1.5">

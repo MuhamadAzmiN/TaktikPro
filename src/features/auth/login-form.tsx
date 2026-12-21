@@ -163,9 +163,7 @@ export function LoginForm() {
               <p className="text-xs font-semibold text-ink">
                 {account.id === "football"
                   ? t("Pelatih Sepak Bola", "Football Coach")
-                  : account.id === "basketball"
-                    ? t("Pelatih Basket", "Basketball Coach")
-                    : t("Orang Tua / Wali", "Parent / Guardian")}
+                  : t("Orang Tua / Wali", "Parent / Guardian")}
               </p>
               <p className="truncate text-[11px] text-ink-secondary">
                 {account.subtitle}

@@ -126,29 +126,6 @@ export const MONO_CLUBS: MonoClub[] = [
       location: "Lap. Senayan B",
     },
   },
-  {
-    id: "garuda-hoops",
-    name: "Golden State Warriors",
-    shortName: "GSW",
-    category: "NBA",
-    formatLabel: "Basketball 5v5",
-    season: "2025/2026",
-    playersCount: 12,
-    trainingCount: 3,
-    matchesCount: 10,
-    wins: 8,
-    draws: 0,
-    losses: 2,
-    goalsFor: 742,
-    goalsAgainst: 688,
-    nextTraining: {
-      title: "5-Out Spacing & Pick-and-Roll",
-      category: "Training",
-      date: "Fri, 11 Jul 2025",
-      timeRange: "18:30 - 20:30",
-      location: "Chase Center",
-    },
-  },
 ];
 
 export const MONO_PLAYERS: MonoPlayer[] = [

@@ -12,14 +12,12 @@ const CLUB_TO_FORMAT: Record<string, SportFormatId> = {
   "garuda-fc": "football-11",
   "garuda-futsal": "futsal-5",
   "garuda-mini-7": "mini-7",
-  "garuda-hoops": "basketball-5",
 };
 
 const FORMAT_TO_CLUB: Partial<Record<SportFormatId, string>> = {
   "football-11": "garuda-fc",
   "futsal-5": "garuda-futsal",
   "mini-7": "garuda-mini-7",
-  "basketball-5": "garuda-hoops",
 };
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {

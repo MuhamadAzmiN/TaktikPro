@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 const CLUB_LOGOS: Record<string, { src: string; width: number; height: number }> = {
   ARS: { src: "/images/clubs/arsenal.png", width: 1280, height: 1507 },
   RMA: { src: "/images/clubs/real-madrid.png", width: 960, height: 1291 },
-  GSW: { src: "/images/clubs/golden-state-warriors.png", width: 250, height: 302 },
   LIV: { src: "/images/clubs/liv.png", width: 330, height: 451 },
   MCI: { src: "/images/clubs/mci.png", width: 330, height: 330 },
   CHE: { src: "/images/clubs/che.png", width: 330, height: 330 },
@@ -14,11 +13,6 @@ const CLUB_LOGOS: Record<string, { src: string; width: number; height: number }>
   TOT: { src: "/images/clubs/tot.png", width: 330, height: 680 },
   MUN: { src: "/images/clubs/mun.png", width: 330, height: 335 },
   BAY: { src: "/images/clubs/bay.png", width: 330, height: 330 },
-  LAL: { src: "/images/clubs/lal.png", width: 330, height: 205 },
-  DEN: { src: "/images/clubs/den.png", width: 330, height: 330 },
-  HOU: { src: "/images/clubs/hou.png", width: 330, height: 438 },
-  LAC: { src: "/images/clubs/lac.png", width: 330, height: 330 },
-  PHX: { src: "/images/clubs/phx.png", width: 330, height: 335 },
 };
 
 interface ClubCrestProps {

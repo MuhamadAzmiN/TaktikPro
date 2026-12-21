@@ -161,55 +161,6 @@ export const SPORT_FORMATS: Record<SportFormatId, SportFormatConfig> = {
       },
     ],
   },
-  "basketball-5": {
-    id: "basketball-5",
-    name: "Basketball 5v5",
-    shortName: "Basket 5v5",
-    playersOnField: 5,
-    maxSubstitutes: 7,
-    surface: "court",
-    pitchLabel: "FIBA hardwood court",
-    dimensionsLabel: "28 × 15 m",
-    defaultFormation: "5-out",
-    positions: ["PG", "SG", "SF", "PF", "C"],
-    description:
-      "Full-court sets, spacing diagrams, zone defenses, and rotation planning for 5-on-5 basketball teams.",
-    formations: [
-      {
-        id: "5-out",
-        name: "5-Out Motion",
-        slots: [
-          { code: "PG", label: "Point Guard", x: 50, y: 40 },
-          { code: "SG", label: "Shooting Guard", x: 20, y: 31 },
-          { code: "SF", label: "Small Forward", x: 80, y: 31 },
-          { code: "PF", label: "Power Forward", x: 14, y: 14 },
-          { code: "C", label: "Center", x: 86, y: 14 },
-        ],
-      },
-      {
-        id: "horns",
-        name: "Horns Set",
-        slots: [
-          { code: "PG", label: "Point Guard", x: 50, y: 42 },
-          { code: "PF", label: "Power Forward", x: 32, y: 27 },
-          { code: "C", label: "Center", x: 68, y: 27 },
-          { code: "SG", label: "Shooting Guard", x: 14, y: 13 },
-          { code: "SF", label: "Small Forward", x: 86, y: 13 },
-        ],
-      },
-      {
-        id: "2-3-zone",
-        name: "2-3 Zone Defense",
-        slots: [
-          { code: "PG", label: "Top Left Guard", x: 36, y: 69 },
-          { code: "SG", label: "Top Right Guard", x: 64, y: 69 },
-          { code: "SF", label: "Left Wing", x: 20, y: 84 },
-          { code: "C", label: "Rim Protector", x: 50, y: 87 },
-          { code: "PF", label: "Right Wing", x: 80, y: 84 },
-        ],
-      },
-    ],
-  },
   custom: {
     id: "custom",
     name: "Custom Format",
@@ -245,7 +196,6 @@ export const PRIMARY_SPORT_FORMATS: SportFormatConfig[] = [
   SPORT_FORMATS["mini-7"],
   SPORT_FORMATS["mini-8"],
   SPORT_FORMATS["futsal-5"],
-  SPORT_FORMATS["basketball-5"],
 ];
 
 export const ALL_SPORT_FORMATS: SportFormatConfig[] = [

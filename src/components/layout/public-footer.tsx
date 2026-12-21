@@ -23,7 +23,6 @@ export function PublicFooter() {
         { label: t("Sepak Bola 11v11", "Football 11v11"), href: "/solutions#football-11" },
         { label: "Mini Soccer 7v7 & 8v8", href: "/solutions#mini-soccer" },
         { label: "Futsal 5v5", href: "/solutions#futsal-5" },
-        { label: t("Basket 5v5", "Basketball 5v5"), href: "/#demo" },
       ],
     },
     {
@@ -45,8 +44,8 @@ export function PublicFooter() {
             <BrandLogo variant="light" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#A3AAB3]">
               {t(
-                "Platform manajemen tim, latihan, dan taktik modern untuk klub Sepak Bola 11v11, Mini Soccer 7v7 & 8v8, Futsal 5v5, dan Basket 5v5.",
-                "Modern team management, training organization, and tactical planning for Football 11v11, Mini Soccer 7v7 & 8v8, Futsal 5v5, and Basketball 5v5 clubs."
+                "Platform manajemen tim, latihan, dan taktik modern untuk klub Sepak Bola 11v11, Mini Soccer 7v7 & 8v8, dan Futsal 5v5.",
+                "Modern team management, training organization, and tactical planning for Football 11v11, Mini Soccer 7v7 & 8v8, and Futsal 5v5 clubs."
               )}
             </p>
             <p className="mt-5 text-xs text-[#A3AAB3]">

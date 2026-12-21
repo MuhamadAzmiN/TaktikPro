@@ -71,8 +71,8 @@ const XI: ModuleSlot[] = [
     num: 8, pos: "CM", x: 27, y: 45, href: "/tactical", preset: "football",
     name: ["Taktik", "Tactics"],
     desc: [
-      "Papan untuk 11v11 sampai Basket 5v5. Geser pemain, gambar umpan dan lari, tampilkan lawan, simpan, ekspor PNG.",
-      "A board for 11v11 through Basketball 5v5. Move players, draw passes and runs, add opponents, save, export PNG.",
+      "Papan taktik interaktif untuk 11v11, Mini Soccer 7v7/8v8, dan Futsal 5v5 lengkap dengan animasi belajar dan editor kustom.",
+      "An interactive board for 11v11, Mini Soccer 7v7/8v8, and Futsal 5v5 with learning animations and a custom editor.",
     ],
   },
   {

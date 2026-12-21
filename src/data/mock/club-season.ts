@@ -244,77 +244,12 @@ export const CLUB_SEASONS: Record<string, ClubSeason> = {
       },
     ],
   },
-
-  // Golden State Warriors: 10 games, 8W 2L, 742 points for, 688 against. Standings use FIBA points: 2 per win, 1 per loss.
-  "garuda-hoops": {
-    nextMatch: {
-      opponent: "Los Angeles Lakers",
-      short: "LAL",
-      date: "Sat, 12 Jul 2025",
-      time: "19:00",
-      venue: "Chase Center",
-      type: ["NBA Wilayah Barat", "NBA Western Conference"],
-    },
-    next7: [
-      { id: "ghp-n1", dayLabel: "Thu", dateLabel: "10 Jul", type: "Training", title: ["Spacing 5-out & pick-and-roll", "5-out spacing & pick-and-roll"], time: "18:30", venue: "Chase Center", href: "/calendar" },
-      { id: "ghp-n2", dayLabel: "Sat", dateLabel: "12 Jul", type: "Match", title: ["vs Los Angeles Lakers (liga)", "vs Los Angeles Lakers (league)"], time: "19:00", venue: "Chase Center", href: "/matches" },
-      { id: "ghp-n3", dayLabel: "Tue", dateLabel: "15 Jul", type: "Training", title: ["Zona 2-3 & rebound defensif", "2-3 zone & defensive rebounding"], time: "18:30", venue: "Chase Center", href: "/calendar" },
-    ],
-    results: [
-      { id: "ghp-r5", date: "5 Jul", opponent: "Denver Nuggets", short: "DEN", venue: "H", scoreFor: 81, scoreAgainst: 74, result: "W", competition: "NBA Western Conference" },
-      { id: "ghp-r4", date: "28 Jun", opponent: "Los Angeles Lakers", short: "LAL", venue: "A", scoreFor: 69, scoreAgainst: 72, result: "L", competition: "NBA Western Conference" },
-      { id: "ghp-r3", date: "21 Jun", opponent: "Houston Rockets", short: "HOU", venue: "H", scoreFor: 78, scoreAgainst: 65, result: "W", competition: "NBA Western Conference" },
-      { id: "ghp-r2", date: "14 Jun", opponent: "LA Clippers", short: "LAC", venue: "A", scoreFor: 74, scoreAgainst: 70, result: "W", competition: "NBA Western Conference" },
-      { id: "ghp-r1", date: "7 Jun", opponent: "Phoenix Suns", short: "PHX", venue: "H", scoreFor: 85, scoreAgainst: 71, result: "W", competition: "NBA Western Conference" },
-    ],
-    keyPlayers: [
-      { id: "ghp-k1", name: "S. Curry", role: ["Poin per laga", "Points per game"], stat: ["16,2", "16.2"], shade: "#111111", playerId: "gsw-30" },
-      { id: "ghp-k2", name: "D. Green", role: ["Assist per laga", "Assists per game"], stat: ["6,8", "6.8"], shade: "#2B2B2B", playerId: "gsw-23" },
-      { id: "ghp-k3", name: "T. Jackson-Davis", role: ["Rebound per laga", "Rebounds per game"], stat: ["9,1", "9.1"], shade: "#404040", playerId: "gsw-32" },
-      { id: "ghp-k4", name: "B. Podziemski", role: ["Akurasi tripoin", "3-pt accuracy"], stat: ["41%", "41%"], shade: "#171717", playerId: "gsw-2" },
-    ],
-    form: [
-      { month: "Feb", form: 55 },
-      { month: "Mar", form: 62 },
-      { month: "Apr", form: 70 },
-      { month: "May", form: 68 },
-      { month: "Jun", form: 80 },
-      { month: "Jul", form: 84 },
-    ],
-    leagues: {
-      "NBA Western Conference": [
-        { pos: 1, team: "Los Angeles Lakers", short: "LAL", played: 10, won: 9, drawn: 0, lost: 1, gf: 781, ga: 702, pts: 19 },
-        { pos: 2, team: "Golden State Warriors", short: "GSW", played: 10, won: 8, drawn: 0, lost: 2, gf: 742, ga: 688, pts: 18, isCurrentClub: true },
-        { pos: 3, team: "Denver Nuggets", short: "DEN", played: 10, won: 6, drawn: 0, lost: 4, gf: 735, ga: 710, pts: 16 },
-        { pos: 4, team: "Houston Rockets", short: "HOU", played: 10, won: 4, drawn: 0, lost: 6, gf: 700, ga: 715, pts: 14 },
-        { pos: 5, team: "LA Clippers", short: "LAC", played: 10, won: 2, drawn: 0, lost: 8, gf: 690, ga: 745, pts: 12 },
-        { pos: 6, team: "Phoenix Suns", short: "PHX", played: 10, won: 1, drawn: 0, lost: 9, gf: 672, ga: 760, pts: 11 },
-      ],
-    },
-    news: [
-      {
-        id: "ghp-nw1",
-        title: ["Golden State Warriors menang 81-74 atas Denver Nuggets", "Golden State Warriors beat Denver Nuggets 81-74"],
-        summary: ["S. Curry mencetak 22 poin. Golden State Warriors tertinggal satu kemenangan dari Los Angeles Lakers.", "S. Curry scored 22. Golden State Warriors sit one win behind Los Angeles Lakers."],
-        date: "5 Jul 2025",
-        source: ["Buletin liga basket", "Basketball league bulletin"],
-      },
-      {
-        id: "ghp-nw2",
-        title: ["Laga ulang lawan Los Angeles Lakers di Chase Center", "Los Angeles Lakers rematch at Chase Center"],
-        summary: ["Pertemuan pertama berakhir 69-72. Menang Sabtu ini, Golden State Warriors menyamai rekor 9-2 Lakers.", "The first meeting ended 69-72. A Saturday win would draw Golden State Warriors level with Lakers at 9-2."],
-        date: "4 Jul 2025",
-        source: ["Pengumuman klub", "Club notice"],
-      },
-    ],
-  },
 };
 
 export const FORMAT_TO_CLUB: Record<string, string> = {
   "football-11": "garuda-fc",
   "futsal-5": "garuda-futsal",
   "mini-7": "garuda-mini-7",
-  "basketball-5": "garuda-hoops",
 };
 
 export function clubIdForFormat(format: string): string {

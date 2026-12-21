@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "TaktikPro",
     short_name: "TaktikPro",
-    description: "Sports team management for football, mini soccer, futsal, and basketball coaches.",
+    description: "Sports team management for football, mini soccer, and futsal coaches.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFFFFF",

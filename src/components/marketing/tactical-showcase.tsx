@@ -32,25 +32,11 @@ export function TacticalShowcase() {
   const format = SPORT_FORMATS[formatId];
   const formation = format.formations[formationIdx] ?? format.formations[0];
   const activeSlot = formation.slots[selectedSlotIdx] ?? formation.slots[0];
-  const isBasketball = formatId === "basketball-5";
   const isFutsal = formatId === "futsal-5";
   const isSlate = surfaceMode === "slate";
 
-  const bgFill = isSlate
-    ? "#141414"
-    : isBasketball
-      ? "#9C6A3E"
-      : isFutsal
-        ? "#1C4B3A"
-        : "#1B5535";
-  const stripeFill = isSlate
-    ? "#191919"
-    : isBasketball
-      ? "#926137"
-      : isFutsal
-        ? "#1C4B3A"
-        : "#21613E";
-  const paintFill = isBasketball ? (isSlate ? "#1F1F1F" : "#754C28") : "none";
+  const bgFill = isSlate ? "#141414" : isFutsal ? "#1C4B3A" : "#1B5535";
+  const stripeFill = isSlate ? "#191919" : isFutsal ? "#1C4B3A" : "#21613E";
   const lineStroke = isSlate ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.72)";
   const lineSubtle = isSlate ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.45)";
 
@@ -65,17 +51,11 @@ export function TacticalShowcase() {
   // Clean passing chain between meaningful slots
   const passPairs: [number, number, boolean][] =
     points.length >= 5
-      ? isBasketball
-        ? [
-            [0, 1, false],
-            [0, 2, true],
-            [1, 3, false],
-          ]
-        : [
-            [0, 2, false],
-            [2, Math.min(5, points.length - 2), false],
-            [Math.min(5, points.length - 2), points.length - 1, true],
-          ]
+      ? [
+          [0, 2, false],
+          [2, Math.min(5, points.length - 2), false],
+          [Math.min(5, points.length - 2), points.length - 1, true],
+        ]
       : [];
 
   return (
@@ -114,11 +94,7 @@ export function TacticalShowcase() {
             onClick={() => setSurfaceMode((m) => (m === "slate" ? "classic" : "slate"))}
             className="inline-flex h-8 items-center rounded-md border border-[#2E2E2E] bg-[#161616] px-2.5 text-xs font-medium text-[#E5E5E5] transition-colors hover:bg-[#222222]"
           >
-            {isSlate
-              ? "Slate"
-              : isBasketball
-                ? t("Kayu", "Hardwood")
-                : t("Rumput", "Grass")}
+            {isSlate ? "Slate" : t("Rumput", "Grass")}
           </button>
 
           <button
@@ -187,105 +163,49 @@ export function TacticalShowcase() {
             {/* Surface */}
             <rect x="0" y="0" width={W} height={H} fill={bgFill} />
 
-            {isBasketball ? (
-              <>
-                {Array.from({ length: 12 }, (_, i) => (
+            <>
+              {!isFutsal &&
+                Array.from({ length: 10 }, (_, i) => (
                   <rect
                     key={i}
-                    x={PAD}
-                    y={PAD + (IH / 12) * i}
-                    width={IW}
-                    height={IH / 12}
+                    x={PAD + (IW / 10) * i}
+                    y={PAD}
+                    width={IW / 10}
+                    height={IH}
                     fill={i % 2 === 0 ? bgFill : stripeFill}
                   />
                 ))}
 
-                {/* Outer court */}
-                <rect x={PAD} y={PAD} width={IW} height={IH} fill="none" stroke={lineStroke} strokeWidth="2.4" />
+              <rect x={PAD} y={PAD} width={IW} height={IH} fill="none" stroke={lineStroke} strokeWidth="2.4" />
+              <line x1={W / 2} y1={PAD} x2={W / 2} y2={H - PAD} stroke={lineStroke} strokeWidth="2" />
+              <circle cx={W / 2} cy={H / 2} r={isFutsal ? 68 : 78} fill="none" stroke={lineStroke} strokeWidth="2" />
+              <circle cx={W / 2} cy={H / 2} r="4.5" fill={lineStroke} />
 
-                {/* Paint lanes */}
-                <rect x={PAD} y={H / 2 - 82} width="190" height="164" fill={paintFill} stroke={lineStroke} strokeWidth="2" />
-                <rect x={W - PAD - 190} y={H / 2 - 82} width="190" height="164" fill={paintFill} stroke={lineStroke} strokeWidth="2" />
+              {isFutsal ? (
+                <>
+                  <path d={`M ${PAD} ${H / 2 - 128} A 128 128 0 0 1 ${PAD} ${H / 2 + 128}`} fill="none" stroke={lineStroke} strokeWidth="2" />
+                  <path d={`M ${W - PAD} ${H / 2 - 128} A 128 128 0 0 0 ${W - PAD} ${H / 2 + 128}`} fill="none" stroke={lineStroke} strokeWidth="2" />
+                  <circle cx={PAD + 128} cy={H / 2} r="3.5" fill={lineStroke} />
+                  <circle cx={W - PAD - 128} cy={H / 2} r="3.5" fill={lineStroke} />
+                </>
+              ) : (
+                <>
+                  <rect x={PAD} y={H / 2 - 170} width="155" height="340" fill="none" stroke={lineStroke} strokeWidth="2" />
+                  <rect x={PAD} y={H / 2 - 85} width="56" height="170" fill="none" stroke={lineStroke} strokeWidth="2" />
+                  <circle cx={PAD + 105} cy={H / 2} r="3.5" fill={lineStroke} />
+                  <path d={`M ${PAD + 155} ${H / 2 - 58} A 72 72 0 0 1 ${PAD + 155} ${H / 2 + 58}`} fill="none" stroke={lineSubtle} strokeWidth="1.8" />
 
-                {/* Center line & jump circle */}
-                <line x1={W / 2} y1={PAD} x2={W / 2} y2={H - PAD} stroke={lineStroke} strokeWidth="2" />
-                <circle cx={W / 2} cy={H / 2} r="60" fill="none" stroke={lineStroke} strokeWidth="2" />
-                <circle cx={W / 2} cy={H / 2} r="22" fill="none" stroke={lineSubtle} strokeWidth="1.6" />
+                  <rect x={W - PAD - 155} y={H / 2 - 170} width="155" height="340" fill="none" stroke={lineStroke} strokeWidth="2" />
+                  <rect x={W - PAD - 56} y={H / 2 - 85} width="56" height="170" fill="none" stroke={lineStroke} strokeWidth="2" />
+                  <circle cx={W - PAD - 105} cy={H / 2} r="3.5" fill={lineStroke} />
+                  <path d={`M ${W - PAD - 155} ${H / 2 - 58} A 72 72 0 0 0 ${W - PAD - 155} ${H / 2 + 58}`} fill="none" stroke={lineSubtle} strokeWidth="1.8" />
+                </>
+              )}
 
-                {/* Free-throw circles */}
-                <path d={`M ${PAD + 190} ${H / 2 - 60} A 60 60 0 0 1 ${PAD + 190} ${H / 2 + 60}`} fill="none" stroke={lineStroke} strokeWidth="2" />
-                <path d={`M ${PAD + 190} ${H / 2 - 60} A 60 60 0 0 0 ${PAD + 190} ${H / 2 + 60}`} fill="none" stroke={lineSubtle} strokeWidth="1.6" strokeDasharray="7 6" />
-                <path d={`M ${W - PAD - 190} ${H / 2 - 60} A 60 60 0 0 0 ${W - PAD - 190} ${H / 2 + 60}`} fill="none" stroke={lineStroke} strokeWidth="2" />
-                <path d={`M ${W - PAD - 190} ${H / 2 - 60} A 60 60 0 0 1 ${W - PAD - 190} ${H / 2 + 60}`} fill="none" stroke={lineSubtle} strokeWidth="1.6" strokeDasharray="7 6" />
-
-                {/* Left 3pt line */}
-                <path
-                  d={`M ${PAD} 126 L 191 126 A 212 212 0 0 1 191 494 L ${PAD} 494`}
-                  fill="none"
-                  stroke={lineStroke}
-                  strokeWidth="2"
-                />
-                {/* Right 3pt line */}
-                <path
-                  d={`M ${W - PAD} 126 L ${W - 191} 126 A 212 212 0 0 0 ${W - 191} 494 L ${W - PAD} 494`}
-                  fill="none"
-                  stroke={lineStroke}
-                  strokeWidth="2"
-                />
-
-                {/* Restricted arcs + hoops */}
-                <path d={`M 86 ${H / 2 - 42} A 42 42 0 0 1 86 ${H / 2 + 42}`} fill="none" stroke={lineSubtle} strokeWidth="1.6" />
-                <path d={`M ${W - 86} ${H / 2 - 42} A 42 42 0 0 0 ${W - 86} ${H / 2 + 42}`} fill="none" stroke={lineSubtle} strokeWidth="1.6" />
-                <line x1="74" y1="281" x2="74" y2="339" stroke={lineStroke} strokeWidth="3" />
-                <circle cx="86" cy={H / 2} r="9" fill="none" stroke={lineStroke} strokeWidth="2.2" />
-                <line x1={W - 74} y1="281" x2={W - 74} y2="339" stroke={lineStroke} strokeWidth="3" />
-                <circle cx={W - 86} cy={H / 2} r="9" fill="none" stroke={lineStroke} strokeWidth="2.2" />
-              </>
-            ) : (
-              <>
-                {!isFutsal &&
-                  Array.from({ length: 10 }, (_, i) => (
-                    <rect
-                      key={i}
-                      x={PAD + (IW / 10) * i}
-                      y={PAD}
-                      width={IW / 10}
-                      height={IH}
-                      fill={i % 2 === 0 ? bgFill : stripeFill}
-                    />
-                  ))}
-
-                <rect x={PAD} y={PAD} width={IW} height={IH} fill="none" stroke={lineStroke} strokeWidth="2.4" />
-                <line x1={W / 2} y1={PAD} x2={W / 2} y2={H - PAD} stroke={lineStroke} strokeWidth="2" />
-                <circle cx={W / 2} cy={H / 2} r={isFutsal ? 68 : 78} fill="none" stroke={lineStroke} strokeWidth="2" />
-                <circle cx={W / 2} cy={H / 2} r="4.5" fill={lineStroke} />
-
-                {isFutsal ? (
-                  <>
-                    <path d={`M ${PAD} ${H / 2 - 128} A 128 128 0 0 1 ${PAD} ${H / 2 + 128}`} fill="none" stroke={lineStroke} strokeWidth="2" />
-                    <path d={`M ${W - PAD} ${H / 2 - 128} A 128 128 0 0 0 ${W - PAD} ${H / 2 + 128}`} fill="none" stroke={lineStroke} strokeWidth="2" />
-                    <circle cx={PAD + 128} cy={H / 2} r="3.5" fill={lineStroke} />
-                    <circle cx={W - PAD - 128} cy={H / 2} r="3.5" fill={lineStroke} />
-                  </>
-                ) : (
-                  <>
-                    <rect x={PAD} y={H / 2 - 170} width="155" height="340" fill="none" stroke={lineStroke} strokeWidth="2" />
-                    <rect x={PAD} y={H / 2 - 85} width="56" height="170" fill="none" stroke={lineStroke} strokeWidth="2" />
-                    <circle cx={PAD + 105} cy={H / 2} r="3.5" fill={lineStroke} />
-                    <path d={`M ${PAD + 155} ${H / 2 - 58} A 72 72 0 0 1 ${PAD + 155} ${H / 2 + 58}`} fill="none" stroke={lineSubtle} strokeWidth="1.8" />
-
-                    <rect x={W - PAD - 155} y={H / 2 - 170} width="155" height="340" fill="none" stroke={lineStroke} strokeWidth="2" />
-                    <rect x={W - PAD - 56} y={H / 2 - 85} width="56" height="170" fill="none" stroke={lineStroke} strokeWidth="2" />
-                    <circle cx={W - PAD - 105} cy={H / 2} r="3.5" fill={lineStroke} />
-                    <path d={`M ${W - PAD - 155} ${H / 2 - 58} A 72 72 0 0 0 ${W - PAD - 155} ${H / 2 + 58}`} fill="none" stroke={lineSubtle} strokeWidth="1.8" />
-                  </>
-                )}
-
-                {/* Goals */}
-                <rect x={PAD - 12} y={H / 2 - 44} width="12" height="88" fill="none" stroke={lineStroke} strokeWidth="2" />
-                <rect x={W - PAD} y={H / 2 - 44} width="12" height="88" fill="none" stroke={lineStroke} strokeWidth="2" />
-              </>
-            )}
+              {/* Goals */}
+              <rect x={PAD - 12} y={H / 2 - 44} width="12" height="88" fill="none" stroke={lineStroke} strokeWidth="2" />
+              <rect x={W - PAD} y={H / 2 - 44} width="12" height="88" fill="none" stroke={lineStroke} strokeWidth="2" />
+            </>
 
             {/* Passing & movement arrows */}
             {showArrows &&

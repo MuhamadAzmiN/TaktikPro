@@ -33,14 +33,6 @@ export function DemoPortalCards({ compact = false }: { compact?: boolean }) {
       ctaLabel: t("Buka Demo", "Open Demo"),
       boardLabel: t("Papan 11v11", "11v11 Board"),
     },
-    basketball: {
-      crest: "GSW",
-      crestVariant: "dark",
-      roleLabel: t("Basket 5v5", "Basketball 5v5"),
-      scope: t("Pelatih · Golden State Warriors · PG-C", "Coach · Golden State Warriors · PG-C"),
-      ctaLabel: t("Buka Demo", "Open Demo"),
-      boardLabel: t("Lapangan 5v5", "5v5 Court"),
-    },
     parent: {
       crest: "HM",
       crestVariant: "light",

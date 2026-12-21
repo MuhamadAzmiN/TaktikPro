@@ -44,22 +44,6 @@ export const DEMO_ACCOUNTS: DemoAccountPreset[] = [
     redirectTo: "/dashboard",
   },
   {
-    id: "basketball",
-    label: "Basketball Coach",
-    subtitle: "Golden State Warriors · 5v5",
-    email: "coach@garudahoops.id",
-    password: "Taktik2026!",
-    user: {
-      id: "demo-coach-basketball",
-      name: "Coach Raka",
-      email: "coach@garudahoops.id",
-      role: "head_coach",
-      clubName: "Golden State Warriors",
-    },
-    defaultFormat: "basketball-5",
-    redirectTo: "/dashboard",
-  },
-  {
     id: "parent",
     label: "Parent / Guardian",
     subtitle: "Hendra Maulana · 2 children",

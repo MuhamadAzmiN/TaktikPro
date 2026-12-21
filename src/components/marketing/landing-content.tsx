@@ -12,7 +12,7 @@ import { useTaktikStore } from "@/lib/store";
 import { useLanguage } from "@/lib/i18n";
 import type { SportFormatId } from "@/types";
 
-type PresetId = "football" | "basketball" | "parent";
+type PresetId = "football" | "parent";
 
 export function LandingContent() {
   const router = useRouter();
@@ -33,7 +33,6 @@ export function LandingContent() {
     { name: t("Sepak Bola", "Football"), detail: "11v11" },
     { name: "Mini Soccer", detail: "7v7 · 8v8" },
     { name: "Futsal", detail: "5v5" },
-    { name: t("Basket", "Basketball"), detail: "5v5" },
   ];
 
   // Numbers point at real controls in the screenshot (positions are % of the image).
@@ -72,12 +71,7 @@ export function LandingContent() {
           {
             question: "Perlu daftar akun untuk mencoba demo?",
             answer:
-              "Tidak perlu. Tekan Lihat Demo di atas, atau pilih salah satu akun di bagian Akun demo di bawah: Sepak Bola, Basket, atau Orang Tua.",
-          },
-          {
-            question: "Apakah akun demo Sepak Bola dan Basket terpisah?",
-            answer:
-              "Ya. coach@garudaputra.fc membuka Arsenal (11v11), sedangkan coach@garudahoops.id membuka Golden State Warriors (Basket 5v5) dan langsung menampilkan lapangan basket di menu Taktik.",
+              "Tidak perlu. Tekan Lihat Demo di atas, atau pilih salah satu akun di bagian Akun demo di bawah: Pelatih Sepak Bola atau Orang Tua.",
           },
           {
             question: "Apakah perubahan di demo tersimpan?",
@@ -94,12 +88,7 @@ export function LandingContent() {
           {
             question: "Do I need an account to try the demo?",
             answer:
-              "No. Press See the Demo above, or pick an account under Demo accounts below: Football, Basketball, or Parent.",
-          },
-          {
-            question: "Are the Football and Basketball demo accounts separate?",
-            answer:
-              "Yes. coach@garudaputra.fc opens Arsenal (11v11), while coach@garudahoops.id opens Golden State Warriors (Basketball 5v5) and shows the full court in Tactics.",
+              "No. Press See the Demo above, or pick an account under Demo accounts below: Football Coach or Parent.",
           },
           {
             question: "Are changes kept during the demo?",
@@ -172,9 +161,9 @@ export function LandingContent() {
             </ul>
           </div>
 
-          {/* Devices: real screenshots of the Arsenal and Golden State Warriors demo accounts. */}
-          <div className="relative pb-[14%] lg:col-span-7 lg:pb-[12%] lg:pl-6">
-            <div className="relative w-[90%]">
+          {/* Device: real screenshot of the Arsenal demo account. */}
+          <div className="relative lg:col-span-7 lg:pl-6">
+            <div className="relative w-full">
               <div className="rounded-[14px] bg-[#0B0B0B] p-[1.6%] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-black/10 dark:ring-white/10">
                 {/* Screens follow the site theme, so a dark-mode visitor sees the app in dark mode. */}
                 <Image
@@ -187,7 +176,7 @@ export function LandingContent() {
                   height={1800}
                   loading="eager"
                   fetchPriority="high"
-                  sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 90vw"
+                  sizes="(min-width: 1280px) 680px, (min-width: 1024px) 52vw, 96vw"
                   className="block h-auto w-full rounded-[6px] dark:hidden"
                 />
                 <Image
@@ -198,38 +187,13 @@ export function LandingContent() {
                   )}
                   width={2880}
                   height={1800}
-                  sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 90vw"
+                  sizes="(min-width: 1280px) 680px, (min-width: 1024px) 52vw, 96vw"
                   className="hidden h-auto w-full rounded-[6px] dark:block"
                 />
               </div>
-              <div aria-hidden="true" className="relative -mx-[6%] h-3 rounded-b-[14px] bg-gradient-to-b from-[#D9D9D9] to-[#9E9E9E] dark:from-[#3A3A3A] dark:to-[#1E1E1E]">
+              <div aria-hidden="true" className="relative -mx-[4%] h-3 rounded-b-[14px] bg-gradient-to-b from-[#D9D9D9] to-[#9E9E9E] dark:from-[#3A3A3A] dark:to-[#1E1E1E]">
                 <span className="absolute left-1/2 top-0 h-1.5 w-[14%] -translate-x-1/2 rounded-b-md bg-[#BDBDBD] dark:bg-[#2A2A2A]" />
               </div>
-            </div>
-
-            <div className="absolute bottom-0 right-0 w-[46%] rounded-[18px] bg-[#0B0B0B] p-[1.4%] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.55)] ring-2 ring-[#2A2A2A]">
-              <Image
-                src="/images/landing/hero-tactics-warriors.png"
-                alt={t(
-                  "Papan taktik TaktikPro untuk Golden State Warriors di lapangan Basket 5v5 dengan formasi 5-Out Motion",
-                  "TaktikPro tactics board for the Golden State Warriors on a Basketball 5v5 court with a 5-Out Motion set"
-                )}
-                width={2360}
-                height={1640}
-                sizes="(min-width: 1024px) 320px, 45vw"
-                className="block h-auto w-full rounded-[12px] dark:hidden"
-              />
-              <Image
-                src="/images/landing/hero-tactics-warriors-dark.png"
-                alt={t(
-                  "Papan taktik TaktikPro untuk Golden State Warriors di lapangan Basket 5v5 dengan formasi 5-Out Motion",
-                  "TaktikPro tactics board for the Golden State Warriors on a Basketball 5v5 court with a 5-Out Motion set"
-                )}
-                width={2360}
-                height={1640}
-                sizes="(min-width: 1024px) 320px, 45vw"
-                className="hidden h-auto w-full rounded-[12px] dark:block"
-              />
             </div>
           </div>
         </div>
@@ -319,8 +283,8 @@ export function LandingContent() {
             </h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-secondary sm:text-base">
               {t(
-                "Masuk sebagai pelatih sepak bola, pelatih basket, atau orang tua. Satu tekan, tanpa formulir.",
-                "Sign in as a football coach, a basketball coach, or a parent. One press, no form."
+                "Masuk sebagai pelatih sepak bola atau orang tua. Satu tekan, tanpa formulir.",
+                "Sign in as a football coach or a parent. One press, no form."
               )}
             </p>
             <p className="mt-5 text-sm text-ink-secondary">

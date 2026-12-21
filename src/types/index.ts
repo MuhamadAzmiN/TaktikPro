@@ -3,7 +3,6 @@ export type SportFormatId =
   | "mini-7"
   | "mini-8"
   | "futsal-5"
-  | "basketball-5"
   | "custom";
 
 export type UserRole =

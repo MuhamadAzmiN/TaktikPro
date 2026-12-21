@@ -102,13 +102,11 @@ export function PortalDashboard() {
     "football-11": "garuda-fc",
     "futsal-5": "garuda-futsal",
     "mini-7": "garuda-mini-7",
-    "basketball-5": "garuda-hoops",
   };
   const clubToFormat: Record<string, SportFormatId> = {
     "garuda-fc": "football-11",
     "garuda-futsal": "futsal-5",
     "garuda-mini-7": "mini-7",
-    "garuda-hoops": "basketball-5",
   };
 
   const activeClubId = formatToClub[activeFormat] ?? MONO_CLUBS[0].id;
@@ -143,8 +141,7 @@ export function PortalDashboard() {
   const activeMessage =
     messages.find((m) => m.id === selectedMessageId) ?? messages[0];
 
-  // Every view below reads the active club's own season, so a basketball club never shows football fixtures.
-  const isHoops = activeClub.id === "garuda-hoops";
+  // Every view below reads the active club's own season.
   const season = CLUB_SEASONS[activeClub.id] ?? CLUB_SEASONS["garuda-fc"];
   const leagueNames = Object.keys(season.leagues);
   const currentLeague = leagueNames.includes(selectedLeague) ? selectedLeague : leagueNames[0];
@@ -578,8 +575,8 @@ export function PortalDashboard() {
               {centerTab === "stats" && (
                 <div className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                   {[
-                    { label: activeClub.id === "garuda-hoops" ? t("Poin per laga", "Points per game") : t("Gol per laga", "Goals per match"), value: (activeClub.goalsFor / activeClub.matchesCount).toFixed(1), sub: `${activeClub.goalsFor} ${t("total cetak", "total scored")}` },
-                    { label: activeClub.id === "garuda-hoops" ? t("Kebobolan per laga", "Allowed per game") : t("Kebobolan per laga", "Conceded per match"), value: (activeClub.goalsAgainst / activeClub.matchesCount).toFixed(1), sub: `${activeClub.goalsAgainst} ${t("total kemasukan", "total allowed")}` },
+                    { label: t("Gol per laga", "Goals per match"), value: (activeClub.goalsFor / activeClub.matchesCount).toFixed(1), sub: `${activeClub.goalsFor} ${t("total cetak", "total scored")}` },
+                    { label: t("Kebobolan per laga", "Conceded per match"), value: (activeClub.goalsAgainst / activeClub.matchesCount).toFixed(1), sub: `${activeClub.goalsAgainst} ${t("total kemasukan", "total allowed")}` },
                     { label: t("Poin klasemen/laga", "Points per game"), value: ((activeClub.wins * 3 + activeClub.draws) / activeClub.matchesCount).toFixed(2), sub: `${activeClub.wins * 3 + activeClub.draws} ${t("poin dari", "pts in")} ${activeClub.matchesCount} ${t("laga", "games")}` },
                   ].map((s) => (
                     <div key={s.label} className="p-5">
@@ -624,9 +621,9 @@ export function PortalDashboard() {
                       <th className="py-2 pr-2">{t("Tim", "Team")}</th>
                       <th className="px-1 py-2 text-center">P</th>
                       <th className="px-1 py-2 text-center">W</th>
-                      {!isHoops && <th className="px-1 py-2 text-center">D</th>}
+                      <th className="px-1 py-2 text-center">D</th>
                       <th className="px-1 py-2 text-center">L</th>
-                      <th className="px-1 py-2 text-right">{isHoops ? "+/-" : "GD"}</th>
+                      <th className="px-1 py-2 text-right">GD</th>
                       <th className="py-2 pl-1.5 text-right">Pts</th>
                     </tr>
                   </thead>
@@ -653,7 +650,7 @@ export function PortalDashboard() {
                           </td>
                           <td className="px-1 py-2.5 text-center tabular-nums">{row.played}</td>
                           <td className="px-1 py-2.5 text-center tabular-nums">{row.won}</td>
-                          {!isHoops && <td className="px-1 py-2.5 text-center tabular-nums">{row.drawn}</td>}
+                          <td className="px-1 py-2.5 text-center tabular-nums">{row.drawn}</td>
                           <td className="px-1 py-2.5 text-center tabular-nums">{row.lost}</td>
                           <td className="px-1 py-2.5 text-right tabular-nums">
                             {gd >= 0 ? `+${gd}` : gd}
@@ -681,7 +678,7 @@ export function PortalDashboard() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 text-ink-secondary">
                       <Target className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-                      {activeClub.id === "garuda-hoops" ? t("Poin Masuk", "Points For") : t("Gol Masuk", "Goals For")}
+                      {t("Gol Masuk", "Goals For")}
                     </span>
                     <span className="font-bold text-ink tabular-nums">
                       {activeClub.goalsFor}
@@ -690,7 +687,7 @@ export function PortalDashboard() {
                   <div className="flex items-center justify-between gap-2 border-t border-line pt-2.5">
                     <span className="inline-flex items-center gap-1.5 text-ink-secondary">
                       <Shield className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-                      {activeClub.id === "garuda-hoops" ? t("Poin Kemasukan", "Points Against") : t("Kebobolan", "Goals Against")}
+                      {t("Kebobolan", "Goals Against")}
                     </span>
                     <span className="font-bold text-ink tabular-nums">
                       {activeClub.goalsAgainst}
@@ -699,7 +696,7 @@ export function PortalDashboard() {
                   <div className="flex items-center justify-between gap-2 border-t border-line pt-2.5">
                     <span className="inline-flex items-center gap-1.5 text-ink-secondary">
                       <TrendingUp className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-                      {activeClub.id === "garuda-hoops" ? t("Selisih Poin", "Point Diff") : t("Selisih Gol", "Goal Difference")}
+                      {t("Selisih Gol", "Goal Difference")}
                     </span>
                     <span className="font-bold text-ink tabular-nums">
                       {goalDiff >= 0 ? `+${goalDiff}` : goalDiff}

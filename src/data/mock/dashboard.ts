@@ -74,18 +74,6 @@ export const SEEDED_TEAMS: TeamConfig[] = [
     defaultFormation: "1-2-1",
     season: "2026",
   },
-  {
-    id: "team-garuda-hoops",
-    name: "Golden State Warriors",
-    shortName: "GSW",
-    formatId: "basketball-5",
-    category: "NBA Western Conference",
-    location: "Bandung, ID",
-    primaryColor: "#111111",
-    secondaryColor: "#F5F5F5",
-    defaultFormation: "5-out",
-    season: "2025/2026",
-  },
 ];
 
 export const SEEDED_SQUADS: Record<string, SquadPlayer[]> = {
@@ -120,20 +108,6 @@ export const SEEDED_SQUADS: Record<string, SquadPlayer[]> = {
     { id: "pf-4", name: "Yoga Pratama", number: 10, position: "ALA R", age: 23, foot: "Right", status: "Doubtful", attendance: 86, rating: 7.6, avatarBg: "#334155", appearances: 11, goals: 9, assists: 6 },
     { id: "pf-5", name: "Bayu Setiadi", number: 9, position: "PIVO", age: 24, foot: "Both", status: "Fit", attendance: 95, rating: 8.2, avatarBg: "#111827", appearances: 12, goals: 18, assists: 5 },
     { id: "pf-6", name: "Alif Darmawan", number: 11, position: "ALA L", age: 21, foot: "Left", status: "Fit", attendance: 90, rating: 7.4, avatarBg: "#0F766E", appearances: 10, goals: 5, assists: 4 },
-  ],
-  "team-garuda-hoops": [
-    { id: "gsw-30", name: "Stephen Curry", number: 30, position: "PG", age: 37, foot: "Right", status: "Fit", attendance: 96, rating: 8.4, avatarBg: "#0A0A0A", appearances: 10, goals: 162, assists: 61 },
-    { id: "gsw-2", name: "Brandin Podziemski", number: 2, position: "SG", age: 22, foot: "Right", status: "Fit", attendance: 95, rating: 7.6, avatarBg: "#262626", appearances: 10, goals: 84, assists: 30 },
-    { id: "gsw-10", name: "Jimmy Butler", number: 10, position: "SF", age: 35, foot: "Right", status: "Fit", attendance: 92, rating: 8.0, avatarBg: "#171717", appearances: 10, goals: 118, assists: 45 },
-    { id: "gsw-23", name: "Draymond Green", number: 23, position: "PF", age: 35, foot: "Right", status: "Fit", attendance: 94, rating: 7.9, avatarBg: "#2B2B2B", appearances: 10, goals: 64, assists: 68 },
-    { id: "gsw-32", name: "Trayce Jackson-Davis", number: 32, position: "C", age: 25, foot: "Right", status: "Fit", attendance: 97, rating: 7.7, avatarBg: "#1F1F1F", appearances: 10, goals: 70, assists: 10 },
-    { id: "gsw-7", name: "Buddy Hield", number: 7, position: "SG", age: 32, foot: "Right", status: "Fit", attendance: 90, rating: 7.3, avatarBg: "#3A3A3A", appearances: 10, goals: 72, assists: 12 },
-    { id: "gsw-4", name: "Moses Moody", number: 4, position: "SF", age: 23, foot: "Right", status: "Fit", attendance: 93, rating: 7.2, avatarBg: "#404040", appearances: 10, goals: 48, assists: 9 },
-    { id: "gsw-8", name: "De'Anthony Melton", number: 8, position: "PG", age: 27, foot: "Right", status: "Fit", attendance: 89, rating: 7.1, avatarBg: "#333333", appearances: 9, goals: 40, assists: 15 },
-    { id: "gsw-0", name: "Gary Payton II", number: 0, position: "PG", age: 32, foot: "Right", status: "Fit", attendance: 91, rating: 7.0, avatarBg: "#4D4D4D", appearances: 9, goals: 26, assists: 18 },
-    { id: "gsw-20", name: "Al Horford", number: 20, position: "C", age: 39, foot: "Right", status: "Fit", attendance: 88, rating: 7.2, avatarBg: "#525252", appearances: 8, goals: 30, assists: 14 },
-    { id: "gsw-21", name: "Quinten Post", number: 21, position: "C", age: 25, foot: "Right", status: "Fit", attendance: 94, rating: 6.9, avatarBg: "#595959", appearances: 6, goals: 16, assists: 3 },
-    { id: "gsw-15", name: "Gui Santos", number: 15, position: "SF", age: 23, foot: "Right", status: "Fit", attendance: 92, rating: 6.8, avatarBg: "#1A1A1A", appearances: 5, goals: 12, assists: 5 },
   ],
 };
 
